@@ -1362,7 +1362,8 @@ function confirmTransportBooking() {
 function closeHotelBooking() {
     document.getElementById("hotelBookingModal").style.display = "none";
 }
- document.getElementById("hotelBookingForm").addEventListener("submit", async function(e) {
+ window.addEventListener("DOMContentLoaded", function() {
+document.getElementById("hotelBookingForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
     const bookingData = {
@@ -1403,6 +1404,7 @@ function closeHotelBooking() {
     } catch (error) {
         toast("Unable to connect to booking server.");
     }
+});
 });
 
 </script>
