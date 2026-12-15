@@ -883,7 +883,19 @@ const hotels = [
 ["Nature Valley Resort","Coorg","₹4,000 / night","https://images.unsplash.com/photo-1445019980597-93fa8acb246c"],
 ["City Luxury Suites","Hyderabad","₹3,800 / night","https://images.unsplash.com/photo-1566073771259-6a8506099945"]
 ];
+let selectedDestination = "all";
 
+function filterHotelsByDestination(destination) {
+    selectedDestination = destination;
+
+    const filteredHotels = destination === "all"
+        ? hotels
+        : hotels.filter(hotel =>
+            hotel[1].toLowerCase() === destination.toLowerCase()
+        );
+
+    renderHotels(filteredHotels);
+}
 const nearby = [
 ["Local Sightseeing","Discover popular attractions around your destination.","🏛️"],
 ["Nature & Viewpoints","Find peaceful landscapes and scenic viewpoints.","🌄"],
@@ -956,9 +968,11 @@ function toggleSave(name){
  renderDestinations();renderDashboard();
  toast(saved.includes(name)?"Destination saved!":"Removed from saved places.");
 }
-function chooseDestination(name){
- document.getElementById("planDestination").value=name;
- document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+function chooseDestination(name) {
+    document.getElementById("planDestination").value = name;
+    document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+
+    filterHotelsByDestination(name);
 }
 const hotelDetails = [
     {
@@ -1051,35 +1065,37 @@ function bookHotelRoom(hotelIndex, roomIndex) {
 function closeHotelDetails() {
     document.getElementById("hotelDetailsModal").style.display = "none";
 }
-function renderHotels(){
- const grid = document.getElementById("hotelGrid");
- grid.innerHTML = "";
+function renderHotels(filteredHotels = hotels) {
+    const grid = document.getElementById("hotelGrid");
+    grid.innerHTML = "";
 
- hotels.forEach((h,index)=>{
-  grid.innerHTML += `
-   <article class="card">
-    <div class="card-image">
-     <img src="${h[3]}?auto=format&fit=crop&w=700&q=80"
-      alt="${h[0]}" loading="lazy">
-     <span class="tag">Stay idea</span>
-    </div>
+    filteredHotels.forEach((h) => {
+        const index = hotels.indexOf(h);
 
-    <div class="card-body">
-     <h3>${h[0]}</h3>
-     <p>📍 ${h[1]} · Comfortable accommodation inspiration.</p>
+        grid.innerHTML += `
+            <article class="card">
+                <div class="card-image">
+                    <img src="${h[3]}?auto=format&fit=crop&w=700&q=80"
+                         alt="${h[0]}" loading="lazy">
+                    <span class="tag">Stay idea</span>
+                </div>
 
-     <div class="card-bottom">
-      <span class="price">${h[2]}</span>
+                <div class="card-body">
+                    <h3>${h[0]}</h3>
+                    <p>📍 ${h[1]} · Comfortable accommodation inspiration.</p>
 
-      <button class="small-btn"
-       onclick="openHotelDetails(${index})">
-       View Details
-      </button>
-     </div>
-    </div>
-   </article>
-  `;
- });
+                    <div class="card-bottom">
+                        <span class="price">${h[2]}</span>
+
+                        <button class="small-btn"
+                            onclick="openHotelDetails(${index})">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+        `;
+    });
 }
 function renderNearby(){
  const grid=document.getElementById("nearbyGrid");
@@ -1499,6 +1515,7 @@ function confirmTransportBooking() {
 const restaurantMenus = [
     {
         name: "Spice Garden",
+        location: "Hyderabad",
         items: [
             {name: "Paneer Biryani", price: 250},
             {name: "Veg Fried Rice", price: 180},
@@ -1508,6 +1525,7 @@ const restaurantMenus = [
     },
     {
         name: "Coastal Kitchen",
+        location: "Goa",
         items: [
             {name: "Fish Curry", price: 320},
             {name: "Prawn Biryani", price: 350},
@@ -1517,6 +1535,7 @@ const restaurantMenus = [
     },
     {
         name: "Royal Dine",
+        location: "Jaipur",
         items: [
             {name: "Paneer Butter Masala", price: 220},
             {name: "Dal Makhani", price: 180},
@@ -1525,8 +1544,7 @@ const restaurantMenus = [
         ]
     }
 ];
-
-function openRestaurantDetails(index) {
+ {
     const restaurant = restaurantMenus[index];
 
     const menu = restaurant.items.map((item, i) => `
@@ -1597,7 +1615,7 @@ function bookRestaurant(index) {
     document.getElementById("restaurantModal").remove();
 }
 
-</script>
+</script>function openRestaurantDetails(index)
 <div id="hotelDetailsModal" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeHotelDetails()">&times;</span>
