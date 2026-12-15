@@ -905,10 +905,30 @@ function chooseDestination(name){
 const hotelDetails = [
     {
         rooms: [
-            {name: "Single Room", price: 2000, facilities: "1 Bed, Wi-Fi, AC"},
-            {name: "Double Room", price: 3500, facilities: "2 Beds, Wi-Fi, AC"},
-            {name: "Deluxe Room", price: 5000, facilities: "King Bed, TV, AC"},
-            {name: "Luxury Suite", price: 8000, facilities: "Premium Suite, Wi-Fi, AC"}
+            {
+                name: "Single Room",
+                price: 2000,
+                image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32",
+                facilities: "1 Bed, Wi-Fi, AC"
+            },
+            {
+                name: "Double Room",
+                price: 3500,
+                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427",
+                facilities: "2 Beds, Wi-Fi, AC"
+            },
+            {
+                name: "Deluxe Room",
+                price: 5000,
+                image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32",
+                facilities: "King Bed, TV, AC"
+            },
+            {
+                name: "Luxury Suite",
+                price: 8000,
+                image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32",
+                facilities: "Premium Suite, Wi-Fi, AC"
+            }
         ],
         food: [
             {name: "Breakfast", items: "Idli, Dosa, Upma, Tea", price: 250},
@@ -917,6 +937,8 @@ const hotelDetails = [
         ]
     }
 ];
+
+
 function openHotelDetails(index) {
     const hotel = hotels[index];
     const details = hotelDetails[index] || hotelDetails[0];
@@ -924,11 +946,20 @@ function openHotelDetails(index) {
     document.getElementById("detailHotelName").textContent = hotel[0];
 
     document.getElementById("hotelRooms").innerHTML =
-        details.rooms.map(room => `
+        details.rooms.map((room, roomIndex) => `
             <div class="hotel-option">
+                <img src="${room.image}"
+                     alt="${room.name}"
+                     style="width:100%;height:160px;object-fit:cover;border-radius:10px;">
+
                 <strong>${room.name}</strong>
                 <p>₹${room.price} / night</p>
                 <p>${room.facilities}</p>
+
+                <button class="small-btn"
+                    onclick="bookHotelRoom(${index}, ${roomIndex})">
+                    Book Room
+                </button>
             </div>
         `).join("");
 
@@ -942,6 +973,21 @@ function openHotelDetails(index) {
         `).join("");
 
     document.getElementById("hotelDetailsModal").style.display = "flex";
+}
+
+function bookHotelRoom(hotelIndex, roomIndex) {
+    const hotel = hotels[hotelIndex];
+    const details = hotelDetails[hotelIndex] || hotelDetails[0];
+    const room = details.rooms[roomIndex];
+
+    const confirmed = confirm(
+        `Book ${room.name} at ${hotel[0]} for ₹${room.price} per night?`
+    );
+
+    if (confirmed) {
+        alert("🎉 Booking Successful! Your hotel room booking is confirmed.");
+        closeHotelDetails();
+    }
 }
 
 function closeHotelDetails() {
