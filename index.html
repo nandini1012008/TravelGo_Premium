@@ -1362,6 +1362,48 @@ function confirmTransportBooking() {
 function closeHotelBooking() {
     document.getElementById("hotelBookingModal").style.display = "none";
 }
+ document.getElementById("hotelBookingForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const bookingData = {
+        hotel_name: document.getElementById("bookingHotel").value,
+        location: document.getElementById("bookingLocation").value,
+        guest_name: document.getElementById("bookingName").value.trim(),
+        guest_email: document.getElementById("bookingEmail").value.trim(),
+        check_in: document.getElementById("checkIn").value,
+        check_out: document.getElementById("checkOut").value,
+        guests: document.getElementById("bookingGuests").value
+    };
+
+    if (new Date(bookingData.check_in) >= new Date(bookingData.check_out)) {
+        toast("Check-out date must be after check-in date.");
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE}/api/bookings`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bookingData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            toast(result.message || "Booking request failed.");
+            return;
+        }
+
+        toast("Booking request submitted! ID: " + result.booking_id);
+        document.getElementById("hotelBookingForm").reset();
+        closeHotelBooking();
+
+    } catch (error) {
+        toast("Unable to connect to booking server.");
+    }
+});
 
 </script>
  <div id="hotelBookingModal" class="modal">
