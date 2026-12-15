@@ -350,7 +350,61 @@ section,
     background-color: transparent;
 }
 
+#hotelBookingModal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
 
+#hotelBookingModal .modal-content {
+    background: #17172b;
+    color: #fff;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    border-radius: 16px;
+    position: relative;
+    border: 1px solid #8b6cff;
+}
+
+#hotelBookingModal h2 {
+    margin-bottom: 20px;
+}
+
+#hotelBookingModal label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #d6caff;
+}
+
+#hotelBookingModal input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #514477;
+    background: #24243b;
+    color: white;
+    box-sizing: border-box;
+}
+
+#hotelBookingModal .close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#hotelBookingModal button {
+    margin-top: 20px;
+    width: 100%;
+}
 </style>
 </head>
 
