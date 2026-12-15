@@ -6,11 +6,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import re
 
 app = Flask(__name__)
-
-# Allow requests from the TravelGo frontend
 CORS(app)
 
-# Create database tables
 create_tables()
 
 
@@ -44,17 +41,19 @@ def signup():
         }), 400
 
     hashed_password = generate_password_hash(password)
-
     connection = get_connection()
 
     try:
-        connection.execute(
-            """
-            INSERT INTO users (name, email, password)
-            VALUES (?, ?, ?)
-            """,
-            (name, email, hashed_password)
-        )
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO users (name, email, password)
+                VALUES (%s, %s, %s)
+                RETURNING id
+                """,
+                (name, email, hashed_password)
+            )
+
         connection.commit()
 
         return jsonify({
@@ -63,11 +62,14 @@ def signup():
         }), 201
 
     except Exception as error:
-        if "UNIQUE constraint failed" in str(error):
+        connection.rollback()
+
+        if getattr(error, "pgcode", None) == "23505":
             return jsonify({
                 "message": "Email already registered"
             }), 409
 
+        app.logger.exception("Signup failed")
         return jsonify({"message": "Signup failed"}), 500
 
     finally:
@@ -91,10 +93,12 @@ def login():
     connection = get_connection()
 
     try:
-        user = connection.execute(
-            "SELECT * FROM users WHERE email = ?",
-            (email,)
-        ).fetchone()
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT * FROM users WHERE email = %s",
+                (email,)
+            )
+            user = cursor.fetchone()
 
         if user and check_password_hash(user["password"], password):
             return jsonify({
@@ -126,10 +130,12 @@ def profile():
     connection = get_connection()
 
     try:
-        user = connection.execute(
-            "SELECT id, name, email FROM users WHERE email = ?",
-            (email,)
-        ).fetchone()
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT id, name, email FROM users WHERE email = %s",
+                (email,)
+            )
+            user = cursor.fetchone()
 
         if not user:
             return jsonify({"message": "User not found"}), 404
