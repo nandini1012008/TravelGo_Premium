@@ -423,6 +423,63 @@ section,
 </header>
 
 <main>
+
+<section id="restaurants">
+ <div class="container">
+  <div class="section-head">
+   <span>Discover Food</span>
+   <h2>Popular Restaurants</h2>
+   <p>Explore restaurants and enjoy delicious food during your trip.</p>
+  </div>
+
+  <div class="card-grid" id="restaurantGrid">
+
+   <article class="card">
+    <div class="card-image">
+     <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4" alt="Spice Garden Restaurant">
+    </div>
+    <div class="card-body">
+     <h3>Spice Garden</h3>
+     <p>📍 Hyderabad · Indian Cuisine</p>
+     <div class="card-bottom">
+      <span class="price">₹250 onwards</span>
+      <button class="small-btn" onclick="openRestaurantDetails(0)">View Menu</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="card-image">
+     <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5" alt="Coastal Kitchen">
+    </div>
+    <div class="card-body">
+     <h3>Coastal Kitchen</h3>
+     <p>📍 Goa · Seafood & Indian</p>
+     <div class="card-bottom">
+      <span class="price">₹300 onwards</span>
+      <button class="small-btn" onclick="openRestaurantDetails(1)">View Menu</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="card-image">
+     <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b" alt="Royal Dine">
+    </div>
+    <div class="card-body">
+     <h3>Royal Dine</h3>
+     <p>📍 Jaipur · North Indian</p>
+     <div class="card-bottom">
+      <span class="price">₹200 onwards</span>
+      <button class="small-btn" onclick="openRestaurantDetails(2)">View Menu</button>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
 <section class="hero" id="home">
  <div class="container">
   <div class="hero-content">
@@ -1436,6 +1493,107 @@ function confirmTransportBooking() {
             <p>Demo confirmation only. No real ticket has been booked.</p>
         </div>
     `;
+}
+
+const restaurantMenus = [
+    {
+        name: "Spice Garden",
+        items: [
+            {name: "Paneer Biryani", price: 250},
+            {name: "Veg Fried Rice", price: 180},
+            {name: "Butter Naan", price: 60},
+            {name: "Chicken Biryani", price: 300}
+        ]
+    },
+    {
+        name: "Coastal Kitchen",
+        items: [
+            {name: "Fish Curry", price: 320},
+            {name: "Prawn Biryani", price: 350},
+            {name: "Veg Meals", price: 200},
+            {name: "Chicken Fry", price: 280}
+        ]
+    },
+    {
+        name: "Royal Dine",
+        items: [
+            {name: "Paneer Butter Masala", price: 220},
+            {name: "Dal Makhani", price: 180},
+            {name: "Veg Thali", price: 200},
+            {name: "Gulab Jamun", price: 80}
+        ]
+    }
+];
+
+function openRestaurantDetails(index) {
+    const restaurant = restaurantMenus[index];
+
+    const menu = restaurant.items.map((item, i) => `
+        <div class="hotel-option">
+            <strong>${item.name}</strong>
+            <p>₹${item.price}</p>
+            <label>
+                <input type="checkbox"
+                    class="food-choice"
+                    value="${i}"
+                    data-price="${item.price}">
+                Select Item
+            </label>
+        </div>
+    `).join("");
+
+    const oldModal = document.getElementById("restaurantModal");
+    if (oldModal) oldModal.remove();
+
+    document.body.insertAdjacentHTML("beforeend", `
+        <div id="restaurantModal" class="modal"
+             style="display:flex;z-index:10001">
+            <div class="modal-content">
+                <span class="close"
+                    onclick="document.getElementById('restaurantModal').remove()">
+                    &times;
+                </span>
+                <h2>${restaurant.name}</h2>
+                <h3>Food Menu</h3>
+                <div>${menu}</div>
+                <h3 id="foodTotal">Total: ₹0</h3>
+                <button class="btn btn-primary"
+                    onclick="bookRestaurant(${index})">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    `);
+
+    document.querySelectorAll(".food-choice").forEach(input => {
+        input.addEventListener("change", updateFoodTotal);
+    });
+}
+
+function updateFoodTotal() {
+    let total = 0;
+
+    document.querySelectorAll(".food-choice:checked")
+        .forEach(item => total += Number(item.dataset.price));
+
+    document.getElementById("foodTotal").textContent =
+        "Total: ₹" + total;
+}
+
+function bookRestaurant(index) {
+    const selected = document.querySelectorAll(".food-choice:checked");
+
+    if (selected.length === 0) {
+        alert("Please select at least one food item.");
+        return;
+    }
+
+    const restaurant = restaurantMenus[index].name;
+
+    alert("🎉 Booking Successful! Your demo food booking at " +
+          restaurant + " is confirmed.");
+
+    document.getElementById("restaurantModal").remove();
 }
 
 </script>
