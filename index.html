@@ -1350,6 +1350,18 @@ function confirmTransportBooking() {
         </div>
     `;
 }
+ function openHotelBooking(index) {
+    const hotel = hotels[index];
+
+    document.getElementById("bookingHotel").value = hotel[0];
+    document.getElementById("bookingLocation").value = hotel[1];
+
+    document.getElementById("hotelBookingModal").style.display = "flex";
+}
+
+function closeHotelBooking() {
+    document.getElementById("hotelBookingModal").style.display = "none";
+}
 
 </script>
  <div id="hotelBookingModal" class="modal">
