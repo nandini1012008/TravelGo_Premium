@@ -858,8 +858,28 @@ function chooseDestination(name){
 }
 function renderHotels(){
  const grid=document.getElementById("hotelGrid");
- hotels.forEach(h=>{
-  grid.innerHTML+=`<article class="card"><div class="card-image"><img src="${h[3]}?auto=format&fit=crop&w=700&q=80" alt="${h[0]}" loading="lazy"><span class="tag">Stay idea</span></div><div class="card-body"><h3>${h[0]}</h3><p>📍 ${h[1]} · Comfortable accommodation inspiration.</p><div class="card-bottom"><span class="price">${h[2]}</span><button class="small-btn" onclick="toast('Hotel booking demo. Verify availability with the property.')">View Details</button></div></div></article>`;
+ grid.innerHTML="";
+
+ hotels.forEach((h,index)=>{
+  grid.innerHTML+=`
+   <article class="card">
+    <div class="card-image">
+     <img src="${h[3]}?auto=format&fit=crop&w=700&q=80"
+      alt="${h[0]}" loading="lazy">
+     <span class="tag">Stay idea</span>
+    </div>
+    <div class="card-body">
+     <h3>${h[0]}</h3>
+     <p>📍 ${h[1]} · Comfortable accommodation inspiration.</p>
+     <div class="card-bottom">
+      <span class="price">${h[2]}</span>
+      <button class="small-btn"
+       onclick="openHotelBooking(${index})">
+       Book Now
+      </button>
+     </div>
+    </div>
+   </article>`;
  });
 }
 function renderNearby(){
