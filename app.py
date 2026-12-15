@@ -151,6 +151,66 @@ def profile():
     finally:
         connection.close()
 
+@app.route("/api/bookings", methods=["POST"])
+def create_booking():
+    data = request.get_json(silent=True) or {}
 
+    hotel_name = data.get("hotel_name", "").strip()
+    location = data.get("location", "").strip()
+    guest_name = data.get("guest_name", "").strip()
+    guest_email = data.get("guest_email", "").strip().lower()
+    check_in = data.get("check_in", "")
+    check_out = data.get("check_out", "")
+    guests = data.get("guests")
+
+    if not all([hotel_name, location, guest_name, guest_email,
+                check_in, check_out, guests]):
+        return jsonify({"message": "Please fill all fields"}), 400
+
+    try:
+        from datetime import date
+
+        check_in_date = date.fromisoformat(check_in)
+        check_out_date = date.fromisoformat(check_out)
+        guests = int(guests)
+
+        if check_in_date >= check_out_date or guests < 1:
+            return jsonify({"message": "Invalid booking dates or guests"}), 400
+
+    except (ValueError, TypeError):
+        return jsonify({"message": "Please enter valid booking details"}), 400
+
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                INSERT INTO bookings
+                (hotel_name, location, guest_name, guest_email,
+                 check_in, check_out, guests)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                RETURNING id
+            """, (
+                hotel_name, location, guest_name, guest_email,
+                check_in_date, check_out_date, guests
+            ))
+
+            booking = cursor.fetchone()
+
+        connection.commit()
+
+        return jsonify({
+            "message": "Booking request submitted successfully!",
+            "booking_id": booking["id"],
+            "status": "Pending"
+        }), 201
+
+    except Exception:
+        connection.rollback()
+        app.logger.exception("Booking creation failed")
+        return jsonify({"message": "Booking request failed"}), 500
+
+    finally:
+        connection.close()
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
