@@ -1,0 +1,1282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelGo | Explore India</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#10243e;
+ --blue:#246bfd;
+ --gold:#e8ad55;
+ --light:#10182f;
+ --muted:#718096;
+ --white:#fff;
+ --shadow:0 12px 35px rgba(16,36,62,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--navy)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:76px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head span{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+.section-head h2{font:700 38px 'Playfair Display',serif;margin:10px 0}
+.section-head p{color:var(--muted);line-height:1.7}
+.btn{border:0;border-radius:9px;padding:12px 19px;font-weight:700;display:inline-block}
+.btn-primary{background:var(--blue);color:white}
+.btn-gold{background:var(--gold);color:#172b45}
+.btn-outline{border:1px solid #dce4ef;background:white;color:var(--navy)}
+.btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+header{height:76px;background:white;position:sticky;top:0;z-index:50;box-shadow:0 3px 20px #10243e0d}
+.navbar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:23px;font-size:13px;font-weight:700}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:9px}
+.menu-btn{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:570px;padding:90px 0 75px;color:white;background:linear-gradient(90deg,rgba(8,25,48,.88),rgba(8,25,48,.38)),url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:680px}
+.eyebrow{color:#f4c77e;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font:800 clamp(42px,6vw,68px) 'Playfair Display',serif;line-height:1.1;margin:18px 0}
+.hero p{font-size:16px;line-height:1.8;color:#e3eaf4;max-width:570px}
+.hero-buttons{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.search-panel{background:white;border-radius:16px;padding:20px;margin-top:35px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;box-shadow:var(--shadow);color:var(--navy)}
+.field label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e1e7ef;border-radius:8px;padding:12px;outline:none;background:#fff;color:var(--navy)}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.search-panel button{align-self:end}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:-1px}
+.stat{background:white;padding:23px;text-align:center;border-radius:12px;box-shadow:var(--shadow)}
+.stat strong{font-size:27px;color:var(--blue);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-5px)}
+.card-image{height:205px;position:relative;overflow:hidden;background:#dce5f0}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-image img{transform:scale(1.05)}
+.tag{position:absolute;top:13px;left:13px;background:white;color:var(--blue);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.card-body{padding:19px}
+.card-body h3{font-size:18px;margin-bottom:7px}
+.card-body p{font-size:13px;color:var(--muted);line-height:1.65}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:8px}
+.price{font-weight:800;color:var(--blue)}
+.card-actions{display:flex;gap:7px}
+.small-btn{border:0;border-radius:7px;padding:9px 11px;background:#edf3ff;color:var(--blue);font-size:12px;font-weight:800}
+.heart{border:1px solid #e2e8f0;background:white;border-radius:8px;padding:7px 10px;font-size:17px}
+.heart.active{color:#e34d68}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filter{border:1px solid #dce4ef;border-radius:30px;padding:9px 16px;background:white;color:var(--navy);font-size:12px;font-weight:700}
+.filter.active{background:var(--blue);color:white;border-color:var(--blue)}
+.empty{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:white;border-radius:14px;padding:26px;box-shadow:var(--shadow)}
+.feature-icon{width:48px;height:48px;background:#edf3ff;border-radius:12px;display:grid;place-items:center;font-size:23px;margin-bottom:17px}
+.feature h3{margin-bottom:9px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.7}
+.alt{background:#eaf0f8}
+.booking-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.booking-art{height:390px;border-radius:20px;overflow:hidden}
+.booking-art img{width:100%;height:100%;object-fit:cover}
+.booking-options{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:22px}
+.booking-option{padding:19px;background:white;border-radius:12px;box-shadow:var(--shadow)}
+.booking-option{
+    cursor:pointer;
+    border:1px solid #e5e7eb;
+    text-align:left;
+    width:100%;
+    font-family:inherit;
+    transition:0.3s ease;
+}
+
+.booking-option:hover{
+    transform:translateY(-5px);
+    border-color:#d4a64a;
+    box-shadow:0 8px 20px rgba(0,0,0,0.10);
+}
+.booking-option b{display:block;margin:8px 0}
+.booking-option span{font-size:12px;color:var(--muted)}
+.panel{background:white;padding:26px;border-radius:16px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.result{display:none;background:#edf5ff;border-radius:12px;padding:18px;margin-top:18px;line-height:1.8;font-size:14px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.dash-card{background:white;padding:22px;border-radius:14px;box-shadow:var(--shadow)}
+.dash-card span{font-size:13px;color:var(--muted)}
+.dash-card strong{display:block;font-size:30px;margin-top:8px;color:var(--blue)}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.guidelines{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.guide{background:white;border-radius:12px;padding:20px;display:flex;gap:14px;box-shadow:var(--shadow)}
+.guide-icon{font-size:24px}
+.guide p{font-size:13px;color:var(--muted);line-height:1.65;margin-top:6px}
+.faq{max-width:800px;margin:auto}
+details{background:white;padding:18px 20px;border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px}
+.cta{background:linear-gradient(120deg,#10243e,#2457a6);color:white;border-radius:20px;padding:45px;text-align:center}
+.cta h2{font:700 34px 'Playfair Display',serif;margin-bottom:12px}
+.cta p{color:#dce7f8;margin-bottom:20px}
+footer{background:#0c1c31;color:white;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h3{margin-bottom:15px}
+footer p,footer a{font-size:13px;color:#bdc9d9;line-height:2}
+footer a{display:block}
+footer a:hover{color:white}
+.copyright{text-align:center;border-top:1px solid #ffffff20;margin-top:35px;padding-top:20px;color:#aab8ca;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#061326bb;z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:white;padding:28px;border-radius:16px;width:min(430px,100%);position:relative}
+.modal-box h2{margin-bottom:15px}
+.modal-box .field{margin-bottom:13px}
+.close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:24px}
+.toast{position:fixed;bottom:22px;right:22px;background:#10243e;color:white;padding:14px 20px;border-radius:10px;display:none;z-index:200;box-shadow:var(--shadow);font-size:13px}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px;flex-direction:column;align-items:flex-start}
+ .nav-links.show{display:flex}
+ .menu-btn{display:block}
+ .nav-actions .btn{padding:9px 12px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .search-panel{grid-template-columns:1fr 1fr}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ section{padding:55px 0}
+ .hero{padding:65px 0}
+ .grid,.feature-grid,.dashboard-grid,.guidelines,.booking-layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .search-panel{grid-template-columns:1fr}
+ .search-panel button{width:100%}
+ .section-head h2{font-size:30px}
+ .booking-art{height:260px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .cta{padding:30px 18px}
+ .cta h2{font-size:28px}
+}
+
+/* TRAVELGO PREMIUM DARK THEME */
+
+body {
+    background: linear-gradient(135deg, #10182f, #171d3b, #24204b);
+    color: #f8fafc;
+}
+
+.alt {
+    background: linear-gradient(135deg, #171d3b, #20264a);
+}
+
+.section-head h2 {
+    color: #ffffff;
+}
+
+.section-head p {
+    color: #c3cce0;
+}
+
+.section-head span {
+    color: #f0bd68;
+}
+
+.logo span {
+    color: #e8ad55;
+}
+
+.nav-links a:hover {
+    color: #e8ad55;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #246bfd, #7355d9);
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #e8ad55, #f5ce86);
+}
+
+.booking-option {
+    background: #202b4b;
+    color: #ffffff;
+    border: 1px solid #394568;
+}
+
+.booking-option span {
+    color: #c3cce0;
+}
+
+.booking-option:hover {
+    background: #2c385d;
+    border-color: #e8ad55;
+}
+
+.feature {
+    background: #202b4b;
+    color: white;
+}
+
+.feature p {
+    color: #c3cce0;
+}
+
+.feature-icon {
+    background: #35436b;
+}
+
+.filter {
+    background: #202b4b;
+    color: white;
+    border-color: #394568;
+}
+
+.filter.active {
+    background: #246bfd;
+}
+
+.cta {
+    background: linear-gradient(120deg, #24204b, #354f91);
+}
+
+/* ===== COMPLETE DARK PREMIUM BOX THEME ===== */
+
+/* Main cards and panels */
+.panel,
+.card,
+.stat,
+.dash-card,
+.feature,
+.guide,
+.faq details,
+.search-panel,
+.hotel-card,
+.destination-card,
+.transport-card {
+    background: #202b49 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #465477 !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* All form fields */
+input,
+select,
+textarea {
+    background: #151f38 !important;
+    color: #ffffff !important;
+    border: 1px solid #596789 !important;
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+    color: #aab6ce !important;
+}
+
+/* Dropdown options */
+select option {
+    background: #202b49;
+    color: #ffffff;
+}
+
+/* All buttons and filters */
+button,
+.filter {
+    border-color: #596789;
+}
+
+/* Booking option boxes */
+.booking-option {
+    background: #202b49 !important;
+    color: #ffffff !important;
+    border: 1px solid #596789 !important;
+}
+
+/* Inner headings and paragraphs */
+.panel h1,
+.panel h2,
+.panel h3,
+.card h3,
+.feature h3,
+.dash-card h3 {
+    color: #f5c879 !important;
+}
+
+.panel p,
+.card p,
+.feature p,
+.dash-card p {
+    color: #c5cee0 !important;
+}
+
+/* Hover effects */
+.panel:hover,
+.card:hover,
+.booking-option:hover,
+.feature:hover {
+    border-color: #e8ad55 !important;
+    box-shadow: 0 10px 28px rgba(232,173,85,0.15);
+}
+
+/* Modal and popup */
+.modal-content {
+    background: #202b49 !important;
+    color: #ffffff !important;
+    border: 1px solid #596789 !important;
+}
+
+/* Tables and dashboard sections */
+table,
+th,
+td {
+    background: #202b49;
+    color: #ffffff;
+    border-color: #465477;
+}
+
+/* Remove white backgrounds from common elements */
+section,
+.booking-layout,
+.form-grid {
+    background-color: transparent;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container navbar">
+  <a href="#home" class="logo">Travel<span>Go</span> ✈</a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#destinations">Destinations</a>
+   <a href="#transport">Transport</a>
+   <a href="#hotels">Hotels</a>
+   <a href="#nearby">Nearby Places</a>
+   <a href="#planner">Trip Planner</a>
+   <a href="#dashboard">Dashboard</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+<button class="btn btn-primary" onclick="openModal('signup')">Sign Up</button>
+   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">Discover India · Your journey begins here</div>
+   <h1>Explore More.<br>Worry Less.</h1>
+   <p>Discover beautiful destinations, find comfortable stays, plan your journey and create unforgettable travel memories with TravelGo.</p>
+   <div class="hero-buttons">
+    <a href="#destinations" class="btn btn-gold">Explore Destinations →</a>
+    <a href="#planner" class="btn btn-outline">Plan My Trip</a>
+   </div>
+  </div>
+  <div class="search-panel">
+   <div class="field">
+    <label>Where do you want to go?</label>
+    <input id="mainSearch" placeholder="Search Indian destinations...">
+   </div>
+   <div class="field">
+    <label>Travel type</label>
+    <select id="travelType">
+     <option>Any experience</option>
+     <option>Adventure</option>
+     <option>Beach</option>
+     <option>Nature</option>
+     <option>Heritage</option>
+     <option>Spiritual</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Region</label>
+    <select id="mainRegion">
+     <option>All India</option><option>North</option><option>South</option>
+     <option>East</option><option>West</option><option>Central</option><option>Northeast</option>
+    </select>
+   </div>
+   <button class="btn btn-primary" onclick="searchDestinations()">Search Places</button>
+  </div>
+ </div>
+</section>
+
+<div class="container">
+ <div class="stats">
+  <div class="stat"><strong>50+</strong><span>Destinations</span></div>
+  <div class="stat"><strong>7</strong><span>Indian Regions</span></div>
+  <div class="stat"><strong>24/7</strong><span>Trip Inspiration</span></div>
+  <div class="stat"><strong>1</strong><span>Travel Companion</span></div>
+ </div>
+</div>
+
+<section id="destinations">
+ <div class="container">
+  <div class="section-head">
+   <span>Explore India</span>
+   <h2>Popular Destinations</h2>
+   <p>From peaceful mountains to vibrant cities, find your next favourite place.</p>
+  </div>
+  <div class="filters" id="regionFilters">
+   <button class="filter active" onclick="setRegion('All',this)">All India</button>
+   <button class="filter" onclick="setRegion('North',this)">North</button>
+   <button class="filter" onclick="setRegion('South',this)">South</button>
+   <button class="filter" onclick="setRegion('East',this)">East</button>
+   <button class="filter" onclick="setRegion('West',this)">West</button>
+   <button class="filter" onclick="setRegion('Central',this)">Central</button>
+   <button class="filter" onclick="setRegion('Northeast',this)">Northeast</button>
+  </div>
+  <div class="grid" id="destinationGrid"></div>
+ </div>
+</section>
+
+<section class="alt" id="transport">
+ <div class="container booking-layout">
+  <div>
+   <div class="section-head" style="text-align:left">
+    <span>Travel your way</span>
+    <h2>Choose Your Transport</h2>
+    <p>Explore different ways to reach your destination. Compare your travel options and plan ahead.</p>
+   </div>
+   <div class="booking-options">
+
+    <button type="button" class="booking-option" onclick="chooseTransport('Flight')">
+        <div>✈️</div>
+        <b>Flights</b>
+        <span>Air travel options</span>
+    </button>
+
+    <button type="button" class="booking-option" onclick="chooseTransport('Train')">
+        <div>🚆</div>
+        <b>Trains</b>
+        <span>Rail journey options</span>
+    </button>
+
+    <button type="button" class="booking-option" onclick="chooseTransport('Bus')">
+        <div>🚌</div>
+        <b>Buses</b>
+        <span>Road travel options</span>
+    </button>
+
+    <button type="button" class="booking-option" onclick="chooseTransport('Car')">
+        <div>🚗</div>
+        <b>Road Trips</b>
+        <span>Explore at your pace</span>
+    </button>
+   </div>
+</div>
+  <div class="panel">
+   <h2 style="margin-bottom:20px">Plan Your Journey</h2>
+   <form id="transportForm" class="form-grid">
+    <div class="field full"><label>Transport type</label>
+     <select id="transportMode"><option>Flight</option><option>Train</option><option>Bus</option><option>Car</option></select>
+    </div>
+    <div class="field"><label>From</label><input id="transportFrom" required placeholder="Starting city"></div>
+    <div class="field"><label>To</label><input id="transportTo" required placeholder="Destination"></div>
+    <div class="field"><label>Travel date</label><input id="transportDate" type="date" required></div>
+    <div class="field"><label>Passengers</label><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="full"><button class="btn btn-primary" style="width:100%">Find Travel Options →</button></div>
+   </form>
+   <div class="result" id="transportResult"></div>
+  
+   <p style="font-size:11px;color:var(--muted);margin-top:15px">Demo interface only. Live availability and ticket confirmation require a connected travel provider.</p>
+  </div>
+ </div>
+</section>
+
+<section id="hotels">
+ <div class="container">
+  <div class="section-head">
+   <span>Stay comfortably</span>
+   <h2>Hotels & Beautiful Stays</h2>
+   <p>Discover accommodation ideas for your next holiday.</p>
+  </div>
+  <div class="grid" id="hotelGrid"></div>
+ </div>
+</section>
+
+<section class="alt" id="nearby">
+ <div class="container">
+  <div class="section-head">
+   <span>Explore around you</span>
+   <h2>Nearby Places & Experiences</h2>
+   <p>Discover attractions, local food, nature spots and memorable experiences.</p>
+  </div>
+  <div class="grid" id="nearbyGrid"></div>
+ </div>
+</section>
+
+<section id="planner">
+ <div class="container booking-layout">
+  <div class="booking-art">
+   <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=85" alt="Travel planning">
+  </div>
+  <div>
+   <div class="section-head" style="text-align:left">
+    <span>Smart trip planner</span>
+    <h2>Your Journey, Your Way</h2>
+    <p>Create a sample travel plan based on your destination, budget and number of days.</p>
+   </div>
+   <div class="panel">
+    <form id="plannerForm" class="form-grid">
+     <div class="field full"><label>Destination</label><input id="planDestination" placeholder="e.g. Goa" required></div>
+     <div class="field"><label>Budget (₹)</label><input type="number" id="planBudget" min="1" placeholder="15000" required></div>
+     <div class="field"><label>Number of days</label><input type="number" id="planDays" min="1" max="30" placeholder="3" required></div>
+     <div class="field full"><label>Travel style</label>
+      <select id="planStyle"><option>Relaxing</option><option>Adventure</option><option>Family</option><option>Culture & Heritage</option><option>Nature</option></select>
+     </div>
+     <div class="full"><button class="btn btn-primary" style="width:100%">Generate My Trip ✨</button></div>
+    </form>
+    <div class="result" id="planResult"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="dashboard">
+ <div class="container">
+  <div class="section-head">
+   <span>Your travel space</span>
+   <h2>My Travel Dashboard</h2>
+   <p>Keep your favourite destinations and sample trip plans together.</p>
+  </div>
+  <div class="panel" style="margin-bottom:20px">
+    <h3>My Account</h3>
+    <p id="accountStatus" style="color:var(--muted);margin-top:10px">
+        Please login to view your account.
+    </p>
+    <button class="btn btn-outline"
+        style="margin-top:15px"
+        onclick="logout()">
+        Logout
+    </button>
+</div>
+  <div class="dashboard-grid">
+   <div class="dash-card"><span>❤️ Saved Destinations</span><strong id="savedCount">0</strong></div>
+   <div class="dash-card"><span>🧳 My Trip Plans</span><strong id="planCount">0</strong></div>
+   <div class="dash-card"><span>🌍 Places to Explore</span><strong>50+</strong></div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+   <h3>My Saved Destinations</h3>
+   <div id="savedList" style="margin-top:14px;color:var(--muted);font-size:13px">No saved destinations yet. Explore and save a place!</div>
+   <div class="dash-actions">
+    <a class="btn btn-primary" href="#destinations">Explore Places</a>
+    <a class="btn btn-outline" href="#planner">Create Trip Plan</a>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+   <h3>My Trip Plans</h3>
+   <div id="myPlans" style="margin-top:14px;color:var(--muted);font-size:13px">Your trip plans will appear here.</div>
+  </div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="container">
+  <div class="section-head">
+   <span>The TravelGo difference</span>
+   <h2>Why Choose TravelGo?</h2>
+   <p>Everything you need to start planning your next adventure.</p>
+  </div>
+  <div class="feature-grid">
+   <div class="feature"><div class="feature-icon">🗺️</div><h3>Explore More Places</h3><p>Discover destinations across different regions of India from one place.</p></div>
+   <div class="feature"><div class="feature-icon">🎯</div><h3>Smart Trip Planning</h3><p>Create sample itineraries around your budget, travel duration and interests.</p></div>
+   <div class="feature"><div class="feature-icon">🚆</div><h3>Travel Options</h3><p>Explore flight, train, bus and road travel options in one interface.</p></div>
+   <div class="feature"><div class="feature-icon">🏨</div><h3>Stay Inspiration</h3><p>Browse accommodation ideas and find a stay style that suits your journey.</p></div>
+   <div class="feature"><div class="feature-icon">❤️</div><h3>Save Your Favourites</h3><p>Keep track of destinations you want to visit using your dashboard.</p></div>
+   <div class="feature"><div class="feature-icon">📱</div><h3>Easy Experience</h3><p>Enjoy a clean, responsive design on laptop, tablet and mobile screens.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="guidelines">
+ <div class="container">
+  <div class="section-head">
+   <span>Travel smart</span>
+   <h2>Travel Guidelines</h2>
+   <p>A few simple tips to make your journey safer and more comfortable.</p>
+  </div>
+  <div class="guidelines">
+   <div class="guide"><div class="guide-icon">🪪</div><div><h3>Carry Valid Documents</h3><p>Keep required identification, tickets and booking details ready before travelling.</p></div></div>
+   <div class="guide"><div class="guide-icon">🎒</div><div><h3>Pack Smart</h3><p>Check the weather and pack suitable clothing, medicines and essentials.</p></div></div>
+   <div class="guide"><div class="guide-icon">🏨</div><div><h3>Verify Accommodation</h3><p>Check hotel details, reviews, location and cancellation policies before booking.</p></div></div>
+   <div class="guide"><div class="guide-icon">💳</div><div><h3>Manage Your Budget</h3><p>Keep emergency funds and check prices before confirming any payment.</p></div></div>
+   <div class="guide"><div class="guide-icon">📍</div><div><h3>Plan Your Route</h3><p>Check local transport, weather conditions and destination information in advance.</p></div></div>
+   <div class="guide"><div class="guide-icon">🌿</div><div><h3>Respect Local Culture</h3><p>Follow local rules, respect communities and help keep destinations clean.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="container">
+  <div class="section-head">
+   <span>Need help?</span>
+   <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq">
+   <details><summary>What is TravelGo?</summary><p>TravelGo is a travel planning website concept that helps users discover destinations, explore transport and accommodation options, and create sample trip plans.</p></details>
+   <details><summary>How many destinations are available?</summary><p>The website includes more than 50 destinations across different regions of India.</p></details>
+   <details><summary>Can I save my favourite destinations?</summary><p>Yes. Use the heart icon on destination cards. Saved places appear in the dashboard on the same browser.</p></details>
+   <details><summary>Can I book actual tickets and hotels?</summary><p>The current version demonstrates the booking interface. Actual reservations and payments require integration with travel providers and a secure backend.</p></details>
+   <details><summary>Does the trip planner confirm my itinerary?</summary><p>No. It generates a sample planning preview. Please independently verify routes, costs, opening hours and availability.</p></details>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <h2>Your Next Adventure Awaits!</h2>
+   <p>Discover new places, plan your journey and make every trip memorable.</p>
+   <a href="#destinations" class="btn btn-gold">Start Exploring →</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-head">
+   <span>Get in touch</span>
+   <h2>Contact TravelGo</h2>
+   <p>Have a question or suggestion? Send us a message.</p>
+  </div>
+  <div class="panel" style="max-width:650px;margin:auto">
+   <form id="contactForm" class="form-grid">
+    <div class="field"><label>Your Name</label><input required placeholder="Enter your name"></div>
+    <div class="field"><label>Email</label><input type="email" required placeholder="Enter your email"></div>
+    <div class="field full"><label>Message</label><textarea rows="4" required placeholder="Write your message"></textarea></div>
+    <div class="full"><button class="btn btn-primary" style="width:100%">Send Message</button></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h2 class="logo" style="color:white">Travel<span>Go</span> ✈</h2><p>Discover India, plan your journey and explore new experiences with TravelGo.</p></div>
+   <div><h3>Explore</h3><a href="#destinations">Destinations</a><a href="#nearby">Nearby Places</a><a href="#planner">Trip Planner</a></div>
+   <div><h3>Travel</h3><a href="#transport">Transport</a><a href="#hotels">Hotels</a><a href="#guidelines">Guidelines</a></div>
+   <div><h3>Company</h3><a href="#why">Why TravelGo</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="copyright">© 2026 TravelGo. All rights reserved. | Explore More. Worry Less.</div>
+ </div>
+</footer>
+
+
+<div class="modal" id="authModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+
+  <h2 id="authTitle">Welcome to TravelGo</h2>
+  <p id="authSubtitle" style="color:var(--muted);font-size:13px;margin-bottom:18px">
+   Login to your account
+  </p>
+
+  <div class="field" id="nameField" style="display:none">
+   <label>Full Name</label>
+   <input id="authName" placeholder="Enter your name">
+  </div>
+
+  <div class="field">
+   <label>Email</label>
+   <input type="email" id="authEmail" placeholder="Enter your email">
+  </div>
+
+  <div class="field">
+   <label>Password</label>
+   <input type="password" id="authPassword" placeholder="Enter your password">
+  </div>
+
+  <button class="btn btn-primary" id="authSubmit"
+   style="width:100%" onclick="submitAuth()">Login</button>
+
+  <p id="authSwitch" style="text-align:center;margin-top:17px;font-size:13px">
+   New to TravelGo?
+   <a href="#" onclick="openModal('signup');return false;"
+    style="color:var(--blue);font-weight:800">Create account</a>
+  </p>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const destinations = [
+["Ladakh","North","Adventure","https://images.unsplash.com/photo-1519681393784-d120267933ba"],
+["Srinagar","North","Nature","https://images.unsplash.com/photo-1595815771614-ade9d652a65d"],
+["Gulmarg","North","Adventure","https://images.unsplash.com/photo-1511497584788-876760111969"],
+["Manali","North","Nature","https://images.unsplash.com/photo-1626621341517-bbf3d9990a23"],
+["Shimla","North","Nature","https://images.unsplash.com/photo-1597074866923-dc0589150358"],
+["Dharamshala","North","Nature","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"],
+["Amritsar","North","Heritage","https://images.unsplash.com/photo-1588096344356-5e3e5c5f3f9f"],
+["Jaipur","West","Heritage","https://images.unsplash.com/photo-1599661046827-dacff0c0f09a"],
+["Udaipur","West","Heritage","https://images.unsplash.com/photo-1602643163983-ed0babc39797"],
+["Jaisalmer","West","Adventure","https://images.unsplash.com/photo-1477587458883-47145ed94245"],
+["Hyderabad","South","Heritage","https://images.unsplash.com/photo-1572445271230-a78b5944a659"],
+["Visakhapatnam","South","Beach","https://images.unsplash.com/photo-1507525428034-b723cf961d3e"],
+["Araku Valley","South","Nature","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"],
+["Tirupati","South","Spiritual","https://images.unsplash.com/photo-1548013146-72479768bada"],
+["Hampi","South","Heritage","https://images.unsplash.com/photo-1600100397608-8d6a3e7c3c0c"],
+["Coorg","South","Nature","https://images.unsplash.com/photo-1448375240586-882707db888b"],
+["Mysuru","South","Heritage","https://images.unsplash.com/photo-1600112356915-089abb8fc71a"],
+["Bengaluru","South","Nature","https://images.unsplash.com/photo-1596176530529-78163a4f7af2"],
+["Ooty","South","Nature","https://images.unsplash.com/photo-1500534623283-312aade485b7"],
+["Kochi","South","Heritage","https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"],
+["Munnar","South","Nature","https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"],
+["Alleppey","South","Nature","https://images.unsplash.com/photo-1602216056096-3b40cc0c9944"],
+["Wayanad","South","Nature","https://images.unsplash.com/photo-1441974231531-c6227db76b6e"],
+["Kodaikanal","South","Nature","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"],
+["Chennai","South","Beach","https://images.unsplash.com/photo-1507525428034-b723cf961d3e"],
+["Darjeeling","East","Nature","https://images.unsplash.com/photo-1544735716-392fe2489ffa"],
+["Kolkata","East","Heritage","https://images.unsplash.com/photo-1558431382-27e303142255"],
+["Puri","East","Spiritual","https://images.unsplash.com/photo-1507525428034-b723cf961d3e"],
+["Bhubaneswar","East","Heritage","https://images.unsplash.com/photo-1548013146-72479768bada"],
+["Gangtok","Northeast","Nature","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"],
+["Shillong","Northeast","Nature","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"],
+["Cherrapunji","Northeast","Nature","https://images.unsplash.com/photo-1441974231531-c6227db76b6e"],
+["Kaziranga","Northeast","Adventure","https://images.unsplash.com/photo-1472396961693-142e6e269027"],
+["Tawang","Northeast","Nature","https://images.unsplash.com/photo-1519681393784-d120267933ba"],
+["Ziro Valley","Northeast","Nature","https://images.unsplash.com/photo-1500534623283-312aade485b7"],
+["Mumbai","West","Heritage","https://images.unsplash.com/photo-1570168007204-dfb528c6958f"],
+["Pune","West","Heritage","https://images.unsplash.com/photo-1595658658481-d53d3f999875"],
+["Lonavala","West","Nature","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"],
+["Mahabaleshwar","West","Nature","https://images.unsplash.com/photo-1500534623283-312aade485b7"],
+["Goa","West","Beach","https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"],
+["Rann of Kutch","West","Adventure","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"],
+["Gir","West","Adventure","https://images.unsplash.com/photo-1472396961693-142e6e269027"],
+["Ajanta Caves","West","Heritage","https://images.unsplash.com/photo-1548013146-72479768bada"],
+["Khajuraho","Central","Heritage","https://images.unsplash.com/photo-1600100397608-8d6a3e7c3c0c"],
+["Kanha","Central","Adventure","https://images.unsplash.com/photo-1472396961693-142e6e269027"],
+["Bhopal","Central","Heritage","https://images.unsplash.com/photo-1519681393784-d120267933ba"],
+["Pachmarhi","Central","Nature","https://images.unsplash.com/photo-1441974231531-c6227db76b6e"],
+["Varanasi","North","Spiritual","https://images.unsplash.com/photo-1561361513-2d000a50f0dc"],
+["Rishikesh","North","Adventure","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"],
+["Agra","North","Heritage","https://images.unsplash.com/photo-1564507592333-c60657eea523"]
+];
+
+const hotels = [
+["Mountain View Retreat","Manali","₹3,500 / night","https://images.unsplash.com/photo-1518780664697-55e3ad937233"],
+["Beachside Escape","Goa","₹4,200 / night","https://images.unsplash.com/photo-1571896349842-33c89424de2d"],
+["Royal Heritage Stay","Jaipur","₹5,000 / night","https://images.unsplash.com/photo-1566073771259-6a8506099945"],
+["Backwater Comfort","Alleppey","₹3,000 / night","https://images.unsplash.com/photo-1571896349842-33c89424de2d"],
+["Nature Valley Resort","Coorg","₹4,000 / night","https://images.unsplash.com/photo-1445019980597-93fa8acb246c"],
+["City Luxury Suites","Hyderabad","₹3,800 / night","https://images.unsplash.com/photo-1566073771259-6a8506099945"]
+];
+
+const nearby = [
+["Local Sightseeing","Discover popular attractions around your destination.","🏛️"],
+["Nature & Viewpoints","Find peaceful landscapes and scenic viewpoints.","🌄"],
+["Local Food Experiences","Explore regional food and local cuisine.","🍲"],
+["Adventure Activities","Discover outdoor experiences and activities.","🧗"],
+["Shopping Streets","Explore local markets and handicrafts.","🛍️"],
+["Culture & Heritage","Visit historical and cultural attractions.","🏰"]
+];
+
+let saved = JSON.parse(localStorage.getItem("tgSaved") || "[]");
+let plans = JSON.parse(localStorage.getItem("tgPlans") || "[]");
+let currentRegion = "All";
+
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2500);
+}
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("show")}
+function setRegion(region,button){
+ currentRegion=region;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ renderDestinations();
+}
+function renderDestinations(){
+ const query=(document.getElementById("mainSearch")?.value||"").toLowerCase();
+ const type=document.getElementById("travelType")?.value||"Any experience";
+ const grid=document.getElementById("destinationGrid");
+ const list=destinations.filter(d=>
+  (currentRegion==="All"||d[1]===currentRegion) &&
+  (type==="Any experience"||d[2]===type) &&
+  d[0].toLowerCase().includes(query)
+ );
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML='<div class="empty">No destinations found. Try another search.</div>';return}
+ list.forEach(d=>{
+  const isSaved=saved.includes(d[0]);
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+   <div class="card-image">
+    <img src="${d[3]}?auto=format&fit=crop&w=700&q=80" alt="${d[0]}" loading="lazy">
+    <span class="tag">${d[1]} India</span>
+   </div>
+   <div class="card-body">
+    <h3>${d[0]}</h3>
+    <p>${d[2]} experience · Discover the beauty and culture of ${d[0]}.</p>
+    <div class="card-bottom">
+     <span class="price">Explore India</span>
+     <div class="card-actions">
+      <button class="heart ${isSaved?'active':''}" onclick="toggleSave('${d[0]}')">${isSaved?'♥':'♡'}</button>
+      <button class="small-btn" onclick="chooseDestination('${d[0]}')">Plan Trip →</button>
+     </div>
+    </div>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+function searchDestinations(){
+ currentRegion=document.getElementById("mainRegion").value==="All India"?"All":document.getElementById("mainRegion").value;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",(x.textContent==="All India"&&currentRegion==="All")||x.textContent===currentRegion));
+ renderDestinations();
+ document.getElementById("destinations").scrollIntoView({behavior:"smooth"});
+}
+function toggleSave(name){
+ if(saved.includes(name))saved=saved.filter(x=>x!==name);
+ else saved.push(name);
+ localStorage.setItem("tgSaved",JSON.stringify(saved));
+ renderDestinations();renderDashboard();
+ toast(saved.includes(name)?"Destination saved!":"Removed from saved places.");
+}
+function chooseDestination(name){
+ document.getElementById("planDestination").value=name;
+ document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+}
+function renderHotels(){
+ const grid=document.getElementById("hotelGrid");
+ hotels.forEach(h=>{
+  grid.innerHTML+=`<article class="card"><div class="card-image"><img src="${h[3]}?auto=format&fit=crop&w=700&q=80" alt="${h[0]}" loading="lazy"><span class="tag">Stay idea</span></div><div class="card-body"><h3>${h[0]}</h3><p>📍 ${h[1]} · Comfortable accommodation inspiration.</p><div class="card-bottom"><span class="price">${h[2]}</span><button class="small-btn" onclick="toast('Hotel booking demo. Verify availability with the property.')">View Details</button></div></div></article>`;
+ });
+}
+function renderNearby(){
+ const grid=document.getElementById("nearbyGrid");
+ nearby.forEach(n=>{
+  grid.innerHTML+=`<article class="feature"><div class="feature-icon">${n[2]}</div><h3>${n[0]}</h3><p>${n[1]}</p><div style="margin-top:15px"><a href="#planner" class="small-btn">Add to trip →</a></div></article>`;
+ });
+}
+
+document.getElementById("plannerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const destination=document.getElementById("planDestination").value.trim();
+ const budget=Number(document.getElementById("planBudget").value);
+ const days=Number(document.getElementById("planDays").value);
+ const style=document.getElementById("planStyle").value;
+ if(!destination||budget<=0||days<=0){toast("Please enter valid trip details.");return}
+ const plan={destination,budget,days,style};
+ plans.push(plan);
+ localStorage.setItem("tgPlans",JSON.stringify(plans));
+ document.getElementById("planResult").style.display="block";
+ document.getElementById("planResult").innerHTML=`<b>✨ Your Sample Trip Preview</b><br>📍 Destination: ${destination}<br>💰 Budget: ₹${budget.toLocaleString("en-IN")}<br>📅 Duration: ${days} days<br>🎯 Travel style: ${style}<br><br><b>Suggested structure:</b><br>${Array.from({length:Math.min(days,7)},(_,i)=>`Day ${i+1}: ${i===0?'Arrival and local exploration':i===days-1?'Relaxed sightseeing and return preparation':'Explore attractions and local experiences'}`).join("<br>")}<br><br><small>This is a sample plan, not a confirmed itinerary or cost estimate. Verify actual travel, entry fees and availability.</small>`;
+ renderDashboard();toast("Sample trip plan created!");
+});
+function renderDashboard(){
+ document.getElementById("savedCount").textContent=saved.length;
+ document.getElementById("planCount").textContent=plans.length;
+ document.getElementById("savedList").innerHTML=saved.length?saved.map(x=>`<span style="display:inline-block;background:#edf3ff;color:#246bfd;border-radius:20px;padding:8px 12px;margin:5px">${x}</span>`).join(""):"No saved destinations yet. Explore and save a place!";
+ document.getElementById("myPlans").innerHTML=plans.length?plans.map(p=>`<div style="padding:12px;border-bottom:1px solid #e8edf4"><b>${p.destination}</b> · ${p.days} days · ₹${p.budget.toLocaleString("en-IN")} · ${p.style}</div>`).join(""):"Your trip plans will appear here.";
+}
+function updateUserDashboard() {
+    const userData = localStorage.getItem("tgUser");
+
+    if (!userData) {
+        document.getElementById("accountStatus").textContent =
+            "Please login to view your account.";
+        return;
+    }
+
+    const user = JSON.parse(userData);
+
+    document.getElementById("accountStatus").textContent =
+        "Welcome, " + user.name + "!";
+
+    renderDashboard();
+}
+function logout() {
+    localStorage.removeItem("tgUser");
+
+    document.getElementById("accountStatus").textContent =
+        "Please login to view your account.";
+
+    toast("Logged out successfully!");
+}
+// TRAVELGO BACKEND AUTHENTICATION
+
+const API_BASE = "http://127.0.0.1:5000";
+let authMode = "login";
+
+function openModal(mode = "login") {
+    authMode = mode;
+
+    document.getElementById("authModal").classList.add("open");
+
+    const isSignup = mode === "signup";
+
+    document.getElementById("authTitle").textContent =
+        isSignup ? "Create Your Account" : "Welcome Back!";
+
+    document.getElementById("authSubtitle").textContent =
+        isSignup ? "Join TravelGo and explore India" : "Login to your account";
+
+    document.getElementById("nameField").style.display =
+        isSignup ? "block" : "none";
+
+    document.getElementById("authSubmit").textContent =
+        isSignup ? "Create Account" : "Login";
+
+    document.getElementById("authSwitch").innerHTML = isSignup
+        ? 'Already have an account? <a href="#" onclick="openModal(\'login\');return false;">Login</a>'
+        : 'New to TravelGo? <a href="#" onclick="openModal(\'signup\');return false;">Create account</a>';
+}
+
+function closeModal() {
+    document.getElementById("authModal").classList.remove("open");
+}
+
+async function submitAuth() {
+
+    const name = document.getElementById("authName").value.trim();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+
+    if (!email || !password || (authMode === "signup" && !name)) {
+        toast("Please fill all required fields.");
+        return;
+    }
+
+    if (authMode === "signup" && password.length < 8) {
+        toast("Password must contain at least 8 characters.");
+        return;
+    }
+
+    const endpoint = authMode === "signup" ? "/api/signup" : "/api/login";
+
+    try {
+        const response = await fetch(API_BASE + endpoint, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(
+                authMode === "signup"
+                    ? {name, email, password}
+                    : {email, password}
+            )
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            toast(data.message || "Something went wrong.");
+            return;
+        }
+
+        if (authMode === "signup") {
+            toast("Account created! Please login.");
+            openModal("login");
+            document.getElementById("authEmail").value = email;
+        } else {
+            localStorage.setItem("tgUser", JSON.stringify(data.user));
+            closeModal();
+            updateUserDashboard();
+            toast("Welcome to TravelGo, " + data.user.name + "!");
+        }
+
+    } catch (error) {
+        toast("Cannot connect to backend. Check whether it is running.");
+        console.error(error);
+    }
+}
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();toast("Thank you! Contact form demo submitted.");e.target.reset();
+});
+renderDestinations();
+renderHotels();
+renderNearby();
+renderDashboard();
+// =====================================
+// TRAVELGO SEAT BOOKING
+function chooseTransport(type) {
+    document.getElementById("transportMode").value = type;
+
+    document.getElementById("transportForm").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    toast(type + " booking selected!");
+}
+// =====================================
+// TRAVELGO TRANSPORT BOOKING SYSTEM
+// =====================================
+
+const transportForm = document.getElementById("transportForm");
+
+const transportOptions = {
+    Flight: [
+        {name:"IndiGo", detail:"Direct flight", price:4500},
+        {name:"Air India", detail:"Comfort flight", price:5200},
+        {name:"Akasa Air", detail:"Economy flight", price:3900}
+    ],
+    Train: [
+        {name:"Express Train", detail:"Sleeper / AC", price:850},
+        {name:"Superfast Express", detail:"AC / Sleeper", price:1200},
+        {name:"Intercity Express", detail:"Chair Car", price:650}
+    ],
+    Bus: [
+        {name:"Volvo AC", detail:"Luxury Seater", price:900},
+        {name:"Sleeper Coach", detail:"AC Sleeper", price:1100},
+        {name:"Express Bus", detail:"Non AC Seater", price:500}
+    ],
+    Car: [
+        {name:"Hatchback", detail:"Comfortable 4 seater", price:1800},
+        {name:"Sedan", detail:"Premium 4 seater", price:2500},
+        {name:"SUV", detail:"Spacious 6 seater", price:3500}
+    ]
+};
+
+let currentTransport = "";
+let selectedVehicle = null;
+let selectedTransportSeats = [];
+
+transportForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    currentTransport = document.getElementById("transportMode").value;
+    const from = document.getElementById("transportFrom").value;
+    const to = document.getElementById("transportTo").value;
+    const date = document.getElementById("transportDate").value;
+    const passengers = Number(document.getElementById("passengers").value);
+
+    const result = document.getElementById("transportResult");
+    const options = transportOptions[currentTransport];
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>${currentTransport} Options</h3>
+        <p>${from} → ${to}</p>
+        <p>Travel Date: ${date}</p>
+        <p>Passengers: ${passengers}</p>
+        <div id="vehicleOptions"></div>
+        <div id="vehicleDetails"></div>
+    `;
+
+    const vehicleOptions = document.getElementById("vehicleOptions");
+
+    options.forEach((item, index) => {
+        vehicleOptions.innerHTML += `
+            <div style="background:white;padding:16px;margin-top:12px;
+                border-radius:12px;border:1px solid #ddd">
+                <h3>${item.name}</h3>
+                <p>${item.detail}</p>
+                <b>₹${item.price.toLocaleString("en-IN")} / person</b>
+                <br><br>
+                <button type="button" class="btn btn-primary"
+                    onclick="selectTransportOption(${index})">
+                    Select
+                </button>
+            </div>
+        `;
+    });
+});
+
+
+function selectTransportOption(index) {
+    selectedVehicle = transportOptions[currentTransport][index];
+    selectedTransportSeats = [];
+
+    const details = document.getElementById("vehicleDetails");
+
+    // CAR RENTAL
+    if (currentTransport === "Car") {
+        details.innerHTML = `
+            <div class="panel" style="margin-top:20px">
+                <h3>🚗 Car Rental Details</h3>
+                <p>${selectedVehicle.name}</p>
+                <p>${selectedVehicle.detail}</p>
+
+                <label>Rental Days</label>
+                <select id="rentalDays">
+                    <option value="1">1 Day</option>
+                    <option value="2">2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="5">5 Days</option>
+                    <option value="7">7 Days</option>
+                </select>
+
+                <h3 id="carTotal" style="margin:15px 0">
+                    Estimated Price: ₹${selectedVehicle.price}
+                </h3>
+
+                <button class="btn btn-primary"
+                    onclick="confirmTransportBooking()">
+                    Confirm Demo Booking
+                </button>
+            </div>
+        `;
+
+        document.getElementById("rentalDays").addEventListener("change", function() {
+            document.getElementById("carTotal").textContent =
+                "Estimated Price: ₹" +
+                (selectedVehicle.price * Number(this.value)).toLocaleString("en-IN");
+        });
+        return;
+    }
+
+    let seats = "";
+
+    // FLIGHT SEATS
+    if (currentTransport === "Flight") {
+        for (let i = 1; i <= 12; i++) {
+            const isBooked = [3, 7, 10].includes(i);
+            seats += `
+                <button type="button"
+                    ${isBooked ? "disabled" : ""}
+                    onclick="toggleTransportSeat(${i}, this)"
+                    style="padding:12px;border:0;border-radius:8px;
+                    background:${isBooked ? "#ef4444" : "#dcfce7"};
+                    color:${isBooked ? "white" : "#166534"}">
+                    ${String.fromCharCode(64 + i)}
+                </button>
+            `;
+        }
+    }
+
+    // TRAIN BERTHS
+    else if (currentTransport === "Train") {
+        const berths = ["LB", "MB", "UB", "LB", "MB", "UB",
+                        "SL", "SU", "LB", "MB", "UB", "SL"];
+
+        berths.forEach((berth, i) => {
+            const number = i + 1;
+            const isBooked = [3, 7, 10].includes(number);
+
+            seats += `
+                <button type="button"
+                    ${isBooked ? "disabled" : ""}
+                    onclick="toggleTransportSeat(${number}, this)"
+                    style="padding:12px;border:0;border-radius:8px;
+                    background:${isBooked ? "#ef4444" : "#dcfce7"};
+                    color:${isBooked ? "white" : "#166534"}">
+                    ${number}<br>${berth}
+                </button>
+            `;
+        });
+    }
+
+    // BUS SEATS
+    else {
+        for (let i = 1; i <= 20; i++) {
+            const isBooked = [3, 7, 12, 18].includes(i);
+
+            seats += `
+                <button type="button"
+                    ${isBooked ? "disabled" : ""}
+                    onclick="toggleTransportSeat(${i}, this)"
+                    style="padding:12px;border:0;border-radius:8px;
+                    background:${isBooked ? "#ef4444" : "#dcfce7"};
+                    color:${isBooked ? "white" : "#166534"}">
+                    ${i}
+                </button>
+            `;
+        }
+    }
+
+    const seatHeading = currentTransport === "Flight"
+        ? "✈️ Choose Your Flight Seats"
+        : currentTransport === "Train"
+        ? "🚆 Choose Your Berths"
+        : "🚌 Choose Your Bus Seats";
+
+    details.innerHTML = `
+        <div class="panel" style="margin-top:20px">
+            <h3>${seatHeading}</h3>
+            <p>${selectedVehicle.name} - ${selectedVehicle.detail}</p>
+
+            <div style="display:flex;gap:15px;flex-wrap:wrap;margin:15px 0">
+                <span>🟩 Available</span>
+                <span>🟦 Selected</span>
+                <span>🟥 Unavailable (Demo)</span>
+            </div>
+
+            <div style="display:grid;
+                grid-template-columns:repeat(4,1fr);
+                gap:12px;margin:20px 0">
+                ${seats}
+            </div>
+
+            <p id="transportSeatText">Selected: None</p>
+
+            <h3 style="margin:15px 0">
+                ₹${selectedVehicle.price} / passenger
+            </h3>
+
+            <button class="btn btn-primary"
+                onclick="confirmTransportBooking()">
+                Confirm Demo Booking
+            </button>
+        </div>
+    `;
+}
+
+
+function toggleTransportSeat(number, button) {
+    if (selectedTransportSeats.includes(number)) {
+        selectedTransportSeats = selectedTransportSeats.filter(s => s !== number);
+        button.style.background = "#dcfce7";
+        button.style.color = "#166534";
+    } else {
+        selectedTransportSeats.push(number);
+        button.style.background = "#2563eb";
+        button.style.color = "white";
+    }
+
+    document.getElementById("transportSeatText").textContent =
+        "Selected seats: " + selectedTransportSeats.join(", ");
+}
+
+function confirmTransportBooking() {
+    const passengers = Number(document.getElementById("passengers").value);
+
+    if (currentTransport !== "Car" &&
+        selectedTransportSeats.length !== passengers) {
+        toast("Please select seats equal to passenger count.");
+        return;
+    }
+
+    const total = selectedVehicle.price * passengers;
+
+    const details = document.getElementById("vehicleDetails");
+
+    details.innerHTML += `
+        <div style="padding:15px;margin-top:15px;
+            background:#dcfce7;border-radius:10px">
+            <h3>Demo Booking Successful!</h3>
+            <p>Transport: ${currentTransport}</p>
+            <p>Option: ${selectedVehicle.name}</p>
+            <p>Passengers: ${passengers}</p>
+            <p>Seats: ${currentTransport === "Car"
+                ? "Not applicable"
+                : selectedTransportSeats.join(", ")}</p>
+            <h3>Total: ₹${total.toLocaleString("en-IN")}</h3>
+            <p>Demo confirmation only. No real ticket has been booked.</p>
+        </div>
+    `;
+}
+
+</script>
+</body>
+</html>
