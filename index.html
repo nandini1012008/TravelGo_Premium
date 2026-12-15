@@ -133,9 +133,31 @@ footer p,footer a{font-size:13px;color:#bdc9d9;line-height:2}
 footer a{display:block}
 footer a:hover{color:white}
 .copyright{text-align:center;border-top:1px solid #ffffff20;margin-top:35px;padding-top:20px;color:#aab8ca;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#061326bb;z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #061326bb;
+    z-index: 10000;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 70px 20px 20px;
+    overflow-y: auto;
+}
+.modal.open {
+    display: flex;
+}
 .modal.open{display:flex}
-.modal-box{background:white;padding:28px;border-radius:16px;width:min(430px,100%);position:relative}
+.modal-box {
+    background: #202b49 !important;
+    color: white !important;
+    padding: 28px;
+    border-radius: 16px;
+    width: min(450px, 92%);
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+}
 .modal-box h2{margin-bottom:15px}
 .modal-box .field{margin-bottom:13px}
 .close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:24px}
@@ -332,6 +354,13 @@ button,
     background: #202b49 !important;
     color: #ffffff !important;
     border: 1px solid #596789 !important;
+
+    width:  min(450px, 92%) !important;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    margin: 0 auto !important;
+    border-radius: 16px;
 }
 
 /* Tables and dashboard sections */
@@ -1594,7 +1623,6 @@ const restaurantMenus = [
     document.querySelectorAll(".food-choice").forEach(input => {
         input.addEventListener("change", updateFoodTotal);
     });
-
 
 function updateFoodTotal() {
     let total = 0;
