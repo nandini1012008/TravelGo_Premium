@@ -1298,5 +1298,39 @@ function confirmTransportBooking() {
 }
 
 </script>
+ <div id="hotelBookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeHotelBooking()">&times;</span>
+
+    <h2>Book Your Stay</h2>
+
+    <form id="hotelBookingForm">
+      <label>Hotel Name</label>
+      <input id="bookingHotel" readonly>
+
+      <label>Location</label>
+      <input id="bookingLocation" readonly>
+
+      <label>Your Name</label>
+      <input id="bookingName" required>
+
+      <label>Email</label>
+      <input id="bookingEmail" type="email" required>
+
+      <label>Check-in</label>
+      <input id="checkIn" type="date" required>
+
+      <label>Check-out</label>
+      <input id="checkOut" type="date" required>
+
+      <label>Number of Guests</label>
+      <input id="bookingGuests" type="number" min="1" value="1" required>
+
+      <button type="submit" class="small-btn">
+        Submit Booking Request
+      </button>
+    </form>
+  </div>
+</div>
 </body>
 </html>
