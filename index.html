@@ -349,62 +349,54 @@ section,
 .form-grid {
     background-color: transparent;
 }
-
-#hotelBookingModal {
+#hotelDetailsModal {
     display: none;
     position: fixed;
-    z-index: 9999;
+    z-index: 10000;
     inset: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.85);
     justify-content: center;
     align-items: center;
     padding: 20px;
     overflow-y: auto;
 }
 
-#hotelBookingModal .modal-content {
+#hotelDetailsModal .modal-content {
     background: #17172b;
-    color: #fff;
+    color: white;
     width: 100%;
-    max-width: 480px;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
     padding: 28px;
     border-radius: 16px;
-    position: relative;
     border: 1px solid #8b6cff;
 }
 
-#hotelBookingModal h2 {
+#hotelDetailsModal h2 {
+    color: #d6caff;
     margin-bottom: 20px;
 }
 
-#hotelBookingModal label {
-    display: block;
-    margin: 12px 0 6px;
+#hotelDetailsModal h3 {
+    margin-top: 22px;
+    margin-bottom: 12px;
     color: #d6caff;
 }
 
-#hotelBookingModal input {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #514477;
+.hotel-option {
     background: #24243b;
-    color: white;
-    box-sizing: border-box;
+    border: 1px solid #514477;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
 }
 
-#hotelBookingModal .close {
-    position: absolute;
-    right: 18px;
-    top: 12px;
-    font-size: 28px;
-    cursor: pointer;
+.hotel-option p {
+    margin-top: 6px;
+    color: #c8c4d8;
 }
 
-#hotelBookingModal button {
-    margin-top: 20px;
-    width: 100%;
-}
 </style>
 </head>
 
@@ -910,30 +902,79 @@ function chooseDestination(name){
  document.getElementById("planDestination").value=name;
  document.getElementById("planner").scrollIntoView({behavior:"smooth"});
 }
+const hotelDetails = [
+    {
+        rooms: [
+            {name: "Single Room", price: 2000, facilities: "1 Bed, Wi-Fi, AC"},
+            {name: "Double Room", price: 3500, facilities: "2 Beds, Wi-Fi, AC"},
+            {name: "Deluxe Room", price: 5000, facilities: "King Bed, TV, AC"},
+            {name: "Luxury Suite", price: 8000, facilities: "Premium Suite, Wi-Fi, AC"}
+        ],
+        food: [
+            {name: "Breakfast", items: "Idli, Dosa, Upma, Tea", price: 250},
+            {name: "Lunch", items: "Veg Meals, Rice, Curry, Roti", price: 400},
+            {name: "Dinner", items: "Paneer Curry, Roti, Rice", price: 450}
+        ]
+    }
+];
+function openHotelDetails(index) {
+    const hotel = hotels[index];
+    const details = hotelDetails[index] || hotelDetails[0];
+
+    document.getElementById("detailHotelName").textContent = hotel[0];
+
+    document.getElementById("hotelRooms").innerHTML =
+        details.rooms.map(room => `
+            <div class="hotel-option">
+                <strong>${room.name}</strong>
+                <p>₹${room.price} / night</p>
+                <p>${room.facilities}</p>
+            </div>
+        `).join("");
+
+    document.getElementById("hotelFood").innerHTML =
+        details.food.map(meal => `
+            <div class="hotel-option">
+                <strong>${meal.name}</strong>
+                <p>${meal.items}</p>
+                <p>₹${meal.price} / person</p>
+            </div>
+        `).join("");
+
+    document.getElementById("hotelDetailsModal").style.display = "flex";
+}
+
+function closeHotelDetails() {
+    document.getElementById("hotelDetailsModal").style.display = "none";
+}
 function renderHotels(){
- const grid=document.getElementById("hotelGrid");
- grid.innerHTML="";
+ const grid = document.getElementById("hotelGrid");
+ grid.innerHTML = "";
 
  hotels.forEach((h,index)=>{
-  grid.innerHTML+=`
+  grid.innerHTML += `
    <article class="card">
     <div class="card-image">
      <img src="${h[3]}?auto=format&fit=crop&w=700&q=80"
       alt="${h[0]}" loading="lazy">
      <span class="tag">Stay idea</span>
     </div>
+
     <div class="card-body">
      <h3>${h[0]}</h3>
      <p>📍 ${h[1]} · Comfortable accommodation inspiration.</p>
+
      <div class="card-bottom">
       <span class="price">${h[2]}</span>
+
       <button class="small-btn"
-       onclick="openHotelBooking(${index})">
-       Book Now
+       onclick="openHotelDetails(${index})">
+       View Details
       </button>
      </div>
     </div>
-   </article>`;
+   </article>
+  `;
  });
 }
 function renderNearby(){
@@ -1350,97 +1391,20 @@ function confirmTransportBooking() {
         </div>
     `;
 }
- function openHotelBooking(index) {
-    const hotel = hotels[index];
-
-    document.getElementById("bookingHotel").value = hotel[0];
-    document.getElementById("bookingLocation").value = hotel[1];
-
-    document.getElementById("hotelBookingModal").style.display = "flex";
-}
-
-function closeHotelBooking() {
-    document.getElementById("hotelBookingModal").style.display = "none";
-}
- window.addEventListener("DOMContentLoaded", function() {
-document.getElementById("hotelBookingForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
-
-    const bookingData = {
-        hotel_name: document.getElementById("bookingHotel").value,
-        location: document.getElementById("bookingLocation").value,
-        guest_name: document.getElementById("bookingName").value.trim(),
-        guest_email: document.getElementById("bookingEmail").value.trim(),
-        check_in: document.getElementById("checkIn").value,
-        check_out: document.getElementById("checkOut").value,
-        guests: document.getElementById("bookingGuests").value
-    };
-
-    if (new Date(bookingData.check_in) >= new Date(bookingData.check_out)) {
-        toast("Check-out date must be after check-in date.");
-        return;
-    }
-
-    try {
-        const response = await fetch(`${API_BASE}/api/bookings`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(bookingData)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            toast(result.message || "Booking request failed.");
-            return;
-        }
-
-        toast("Booking request submitted! ID: " + result.booking_id);
-        document.getElementById("hotelBookingForm").reset();
-        closeHotelBooking();
-
-    } catch (error) {
-        toast("Unable to connect to booking server.");
-    }
-});
-});
 
 </script>
- <div id="hotelBookingModal" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeHotelBooking()">&times;</span>
+<div id="hotelDetailsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeHotelDetails()">&times;</span>
 
-    <h2>Book Your Stay</h2>
+        <h2 id="detailHotelName">Hotel Details</h2>
 
-    <form id="hotelBookingForm">
-      <label>Hotel Name</label>
-      <input id="bookingHotel" readonly>
+        <h3>Available Rooms</h3>
+        <div id="hotelRooms"></div>
 
-      <label>Location</label>
-      <input id="bookingLocation" readonly>
-
-      <label>Your Name</label>
-      <input id="bookingName" required>
-
-      <label>Email</label>
-      <input id="bookingEmail" type="email" required>
-
-      <label>Check-in</label>
-      <input id="checkIn" type="date" required>
-
-      <label>Check-out</label>
-      <input id="checkOut" type="date" required>
-
-      <label>Number of Guests</label>
-      <input id="bookingGuests" type="number" min="1" value="1" required>
-
-      <button type="submit" class="small-btn">
-        Submit Booking Request
-      </button>
-    </form>
-  </div>
+        <h3>Food Menu</h3>
+        <div id="hotelFood"></div>
+    </div>
 </div>
 </body>
 </html>
